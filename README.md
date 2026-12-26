@@ -31,12 +31,21 @@ npm run build
 
 直接运行 `npm run build` 会生成本地测试版，默认连接回环地址。构建参数只能是公开入口，不要传入密钥或密码。
 
+## 钱包后端开发
+
+后端依赖带有 `xchain.team` 的团队版 Python SDK。只安装或构建 Chrome 插件可以跳过这一步。已下载钱包 `v1.2.0` 源码的同事可以单独下载下方安装包，无需升级插件。
+
+[SDK 安装与验证](sdk/README.md) · [Python 源码](sdk/xchain/) · [下载团队版 wheel](https://raw.githubusercontent.com/cokechen1108-source/xchain-wallet/main/sdk/packages/xchain_sdk_python-1.0.0rc2-py3-none-any.whl) · [SHA-256](sdk/SHA256SUMS)
+
+多个 RC2 安装包版本号相同，请核对完整 SHA-256。遇到 `No module named 'xchain.team'` 时，请按 [SDK 说明](sdk/README.md) 在新环境中安装并验证。
+
 ## 仓库内容
 
 | 目录 | 用途 |
 | --- | --- |
 | [extension](extension/) | Chrome Manifest V3、界面、加密备份、地址、选币、签名及交易记录 |
 | [backend](backend/) | 钱包接口与独立索引。使用单独的跟随节点校验数据、预检和广播已签名交易 |
+| [sdk](sdk/) | 钱包使用的团队版 RC2 Python SDK、安装包、构建脚本和离线测试 |
 | [edge](edge/) | 固定 HTTPS 入口的 Worker、回环转发及请求限制 |
 | [docs](docs/) | [开发和离线测试](docs/开发与验证.md)、[安装](docs/安装与升级.md)、[恢复与灾备](docs/恢复与灾备.md) |
 

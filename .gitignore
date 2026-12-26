@@ -29,6 +29,7 @@ coverage/
 *.zip
 *.tgz
 *.whl
+!sdk/packages/xchain_sdk_python-1.0.0rc2-py3-none-any.whl
 *.dylib
 *.so*
 xChain-RC2-*.json
